@@ -1,4 +1,12 @@
-body {
-  background-color: lightblue;
-  color: red;
-}
+@layer tokens, base, layout, components, utilities;
+
+@import "./tokens";
+
+@import "./base/";
+@import "./base/";
+
+@import "./layout/layout.css" layer(layout);
+
+@import "./components/" layer(components);
+
+@import "./utilities/";

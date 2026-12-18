@@ -43,6 +43,11 @@ app.get("/vehicles", (req, res) => {
   res.render("vehicles", { title });
 });
 
+app.get("/contact-us", (req, res) => {
+  const title = "Contact Form";
+  res.render("contact", { title });
+});
+
 // 404 handler
 app.use((req, res, next) => {
   const err = new Error("Page Not Found");

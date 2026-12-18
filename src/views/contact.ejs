@@ -1,0 +1,30 @@
+<%- include('./partials/header') %>
+<main>
+    <h1>Contact Form</h1>
+    <form class="dealer-form">
+
+        <label for="first-name">First Name</label>
+        <input id="first-name" type="text" name="f-name" placeholder="Doe" required>
+
+        <label for="last-name">Last Name</label>
+        <input id="last-name" type="text" name="l-name" placeholder="Doe" required>
+
+        <label for="Email">Email</label>
+        <input id="Email" type="email" name="email" placeholder="johndoe@gmail.com" required>
+
+        <label for="phone-num">Phone Number</label>
+        <input id="phone-num" type="tel" name="number" placeholder="123-456-7890" required>
+
+        <label for="contact-reason">Reason</label>
+        <textarea name="reason" id="contact-reason" placeholder="I am contacting you because..." required></textarea>
+
+        <label class="consent" for="contact-consent">
+            <input type="checkbox" id="contact-consent" required> I am agreeing to be contacted
+        </label>
+
+        <button class="submit" type="submit">Submit Form</button>
+
+    </form>
+</main>
+
+<%- include('./partials/footer') %>
