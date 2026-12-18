@@ -9,20 +9,29 @@ const PORT = process.env.PORT || 3000;
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const NODE_ENV = process.env.NODE_ENV?.toLowerCase() || "production";
+const name = process.env.NAME;
 
 /*Configure Express*/
 app.use(express.static(path.join(__dirname, "public")));
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "src/views"));
 
+// =================
+// =================
 // ROUTES
 app.use("/", router);
-
 
 // 505 Error Example
 app.get("/test-error", (req, res, next) => {
   const err = new Error("Error Found");
-  next(err)
+  next(err);
+});
+
+app.get("/", (req, res) => {
+  res.send(`Hello, ${name}! Quibo, como estamos! How are you doing`);
+});
+app.get("/new", (req, res) => {
+  res.send(`This is the new route that I have created`);
 });
 
 // 404 handler
@@ -60,5 +69,5 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log(`Server running on http://127.0.0.1:${PORT}`);
 });
