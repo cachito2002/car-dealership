@@ -1,0 +1,5 @@
+/* Icon Size & Color*/
+
+.icon {
+  stroke: var(--icon-color);
+}

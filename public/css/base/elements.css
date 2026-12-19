@@ -1,0 +1,18 @@
+h2 {
+  font-family: var(--title-font);
+}
+
+p {
+  font-family: var(--normal-text);
+}
+
+ul {
+  display: flex;
+  list-style: none;
+  justify-content: space-between;
+  gap: var(--xl-gap);
+  a {
+    color: var(--text-white);
+    text-decoration: none;
+  }
+}

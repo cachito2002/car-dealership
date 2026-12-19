@@ -1,21 +1,24 @@
-// ================= IMPORT LIBRARIES
+// ================= IMPORTS
 import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
 import router from "./src/controllers/routes.js";
 
-/* Server Configuration */
-const app = express();
+// ================= CONFIGURATION (constants)
 const NODE_ENV = process.env.NODE_ENV?.toLowerCase() || "production";
 const PORT = process.env.PORT || 3000;
+const name = process.env.NAME;
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const name = process.env.NAME;
 
-/*Configure Express*/
-app.use(express.static(path.join(__dirname, "public")));
+// ================= APP SETUP
+const app = express();
+
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "src/views"));
+
+// ================= MIDDLEWARE
+app.use(express.static(path.join(__dirname, "public")));
 
 app.use((req, res, next) => {
   res.locals.NODE_ENV = NODE_ENV;
@@ -25,12 +28,7 @@ app.use((req, res, next) => {
 // ================= ROUTES
 app.use("/", router);
 
-// 505 Error Example
-app.get("/test-error", (req, res, next) => {
-  const err = new Error("Error Found");
-  next(err);
-});
-
+// ⚠️ DEAD CODE: these never run, because router already answers "/"
 app.get("/", (req, res) => {
   res.send(`Hello, ${name}! Quibo, como estamos! How are you doing`);
 });
@@ -38,16 +36,13 @@ app.get("/", (req, res) => {
   res.send(`This is the new route that I have created`);
 });
 
-app.get("/vehicles", (req, res) => {
-  const title = "Vehicles";
-  res.render("vehicles", { title });
+// ⚠️ DEV ONLY: remove before deploy
+app.get("/test-error", (req, res, next) => {
+  const err = new Error("Error Found");
+  next(err);
 });
 
-app.get("/contact-us", (req, res) => {
-  const title = "Contact Form";
-  res.render("contact", { title });
-});
-
+// ================= ERROR HANDLING (always last, before listen)
 // 404 handler
 app.use((req, res, next) => {
   const err = new Error("Page Not Found");
@@ -82,6 +77,7 @@ app.use((err, req, res, next) => {
   }
 });
 
+// ================= DEV TOOLS (live reload)
 if (NODE_ENV.includes("dev")) {
   const ws = await import("ws");
   try {
@@ -98,6 +94,7 @@ if (NODE_ENV.includes("dev")) {
   }
 }
 
+// ================= START SERVER
 app.listen(PORT, () => {
   console.log(`Server running on http://127.0.0.1:${PORT}`);
 });

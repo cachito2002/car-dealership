@@ -1,12 +1,14 @@
 @layer tokens, base, layout, components, utilities;
 
-@import "./tokens";
+@import "./tokens/colors.css" layer(tokens);
+@import "./tokens/variables.css" layer(tokens);
 
-@import "./base/";
-@import "./base/";
+@import "./base/reset.css" layer(base);
+@import "./base/elements.css" layer(base);
 
 @import "./layout/layout.css" layer(layout);
 
-@import "./components/" layer(components);
+@import "./components/icon.css" layer(components);
+@import "./components/nav.css" layer(components);
 
-@import "./utilities/";
+@import "./utilities/utilities.css" layer(utilities);

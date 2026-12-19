@@ -1,0 +1,12 @@
+/*Nav List: Header*/
+
+.header-nav,
+.header-div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-div {
+  color: var(--text-white);
+}

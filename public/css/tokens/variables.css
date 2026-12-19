@@ -1,0 +1,13 @@
+:root {
+  /* Title & Font Settings*/
+  --title-font: "Jura", "Times New Roman";
+  --subtitle-font: "Gruppo", "Arial";
+  --normal-text: "Peddana", "San-Serif";
+
+  /* Gaps & Measurements */
+  --sm-gap: 5px;
+  --md-gap: 10px;
+  --lg-gap: 30px;
+  --xl-gap: 60px;
+  --xxl-gap: 100px;
+}
