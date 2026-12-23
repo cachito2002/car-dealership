@@ -3,6 +3,7 @@ import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
 import router from "./src/controllers/routes.js";
+import "./src/models/db.js";
 
 // ================= CONFIGURATION (constants)
 const NODE_ENV = process.env.NODE_ENV?.toLowerCase() || "production";

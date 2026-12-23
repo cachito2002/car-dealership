@@ -5,9 +5,22 @@
   --normal-text: "Peddana", "San-Serif";
 
   /* Gaps & Measurements */
+  --xsm-padding: 5px;
+  --sm-padding: 10px;
+  --md-padding: 20px;
+  --lg-padding: 30px;
+
   --sm-gap: 5px;
   --md-gap: 10px;
   --lg-gap: 30px;
   --xl-gap: 60px;
   --xxl-gap: 100px;
+
+  /* Radius */
+  --sm-radius: 5px;
+  --md-radius: 8px;
+  --lg-radius: 10px;
+
+  /* Aspect Ratio */
+  --aspect1: 4/3;
 }

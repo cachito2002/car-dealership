@@ -1,0 +1,44 @@
+.vehicle-title {
+  font-family: var(--subtitle-font);
+  padding: calc(var(--lg-padding) * 2);
+  text-align: center;
+}
+
+.vehicle-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--xl-gap);
+  padding: var(--lg-padding);
+
+  .vehicle-card {
+    background-color: var(--icon-color);
+    overflow: hidden;
+    padding: var(--md-padding);
+    border: 1px solid var(--text-black);
+    transition: 0.5s;
+
+    &:hover {
+      box-shadow: 0px 4px 12px rgb(71, 70, 70);
+    }
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: var(--aspect1);
+    object-fit: cover;
+    margin-bottom: var(--lg-padding);
+  }
+}
+
+@media (max-width: 900px) {
+  .vehicle-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .vehicle-grid {
+    grid-template-columns: 1fr;
+  }
+}
