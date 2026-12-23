@@ -1,0 +1,25 @@
+<%- include('./partials/header') %>
+<main class="description-main">
+  <h1><%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %></h1>
+  <div class="vehicle-layout">
+    <div class="vehicle-gallery">
+      <% images.forEach(image => { %>
+        <img src="<%= image.image_url %>" alt="<%= image.alt_text %>">
+      <% }) %>
+    </div> 
+        
+
+      <section class="vehicle-description">
+        <h2>Information about car:</h2>
+        <p>Price: $<%= vehicle.price %></p>
+        <p>Mileage: <%= vehicle.mileage %></p>
+        <p>Color: <%= vehicle.color %></p>
+        <p>4 Wheel Drive: <%= vehicle.four_wheel_drive? "Yes" : "No" %> </p>
+        <p><%= vehicle.description %></p>
+      </section>
+    </div>
+  
+  <a href="/vehicles">Back to all vehicles</a>
+</main>
+
+<%- include('./partials/footer') %>

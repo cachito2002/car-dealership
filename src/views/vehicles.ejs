@@ -1,34 +1,20 @@
 <%- include('./partials/header') %>
 <main>
   <h1 class="vehicle-title">Our Vehicles</h1>
+  <!-- <p> vehicles.length </p> This displays the amount of items I have in my database--> 
   <ul class="vehicle-grid">
-    <li>
-      <article class="vehicle-card">
-        <img src="/images/f-150.jpg" alt="Ford F-150">
-        <h2>2018 Ford F-150</h2>
-        <p>$24,500</p>
-        <p>85,000 miles</p>
-        <a href="/vehicle/1">View Details</a>
-      </article>
-    </li>
-     <li>
-      <article class="vehicle-card">
-        <img src="/images/4runner-green.webp" alt="Green 4runner">
-        <h2>2018 Ford F-150</h2>
-        <p>$24,500</p>
-        <p>85,000 miles</p>
-        <a href="/vehicle/1">View Details</a>
-      </article>
-    </li>
-     <li>
-      <article class="vehicle-card">
-        <img src="/images/caravan-blue.jpg" alt="Blue Caravan">
-        <h2>2018 Ford F-150</h2>
-        <p>$24,500</p>
-        <p>85,000 miles</p>
-        <a href="/vehicle/1">View Details</a>
-      </article>
-    </li>
+    <% vehicles.forEach(vehicle => { %>
+       <li>
+        <article class="vehicle-card">
+          <img src="<%= vehicle.image_url %>" alt="<%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %>">
+          <h2><%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %></h2>
+          <p><%= vehicle.mileage %> Miles</p>
+          <p>$<%= vehicle.price %></p>
+          <a href="/vehicle/<%= vehicle.id %>">View Details</a>
+        </article>
+      </li>
+
+    <% }) %>
   </ul>
 </main>
 <%- include('./partials/footer') %>

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { homePage } from "./index.js";
+import { homePage, vehiclesPage, vehiclesDetailPage } from "./index.js";
 
 const router = Router();
 
@@ -7,10 +7,8 @@ router.get("/", homePage);
 
 // ================= ROUTES
 
-router.get("/vehicles", (req, res) => {
-  const title = "Vehicles";
-  res.render("vehicles", { title });
-});
+router.get("/vehicles", vehiclesPage);
+router.get("/vehicle/:id", vehiclesDetailPage);
 
 router.get("/contact-us", (req, res) => {
   const title = "Contact Form";

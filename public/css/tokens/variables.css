@@ -4,6 +4,12 @@
   --subtitle-font: "Gruppo", "Arial";
   --normal-text: "Peddana", "San-Serif";
 
+  --sm-font: 8px;
+  --md-font: 12px;
+  --lg-font: 24px;
+  --xl-font: 36px;
+  --xxl-font: 60px;
+
   /* Gaps & Measurements */
   --xsm-padding: 5px;
   --sm-padding: 10px;

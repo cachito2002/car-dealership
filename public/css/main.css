@@ -11,5 +11,6 @@
 @import "./components/icon.css" layer(components);
 @import "./components/nav.css" layer(components);
 @import "./components/vehicle-card.css" layer(components);
+@import "./components//vehicle-details.css" layer(components);
 
 @import "./utilities/utilities.css" layer(utilities);
