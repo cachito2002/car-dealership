@@ -2,11 +2,18 @@
 <main class="description-main">
   <h1><%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %></h1>
   <div class="vehicle-layout">
-    <div class="vehicle-gallery">
-      <% images.forEach(image => { %>
-        <img src="<%= image.image_url %>" alt="<%= image.alt_text %>">
-      <% }) %>
-    </div> 
+    <div class="vehicle-carousel">
+      <div class="vehicle-gallery" tabindex="0" aria-label="Vehicle photos">
+        <% images.forEach(image => { %>
+          <img src="<%= image.image_url %>" alt="<%= image.alt_text %>">
+        <% }) %>
+      </div> 
+
+      <% if (images.length > 1) { %>
+      <button type="button" class="carousel-prev" aria-label="Previous photo">⬅️</button>
+      <button type="button" class="carousel-next" aria-label="Next photo">➡️</button>
+      <% } %>
+    </div>
         
 
       <section class="vehicle-description">
@@ -15,11 +22,12 @@
         <p>Mileage: <%= vehicle.mileage %></p>
         <p>Color: <%= vehicle.color %></p>
         <p>4 Wheel Drive: <%= vehicle.four_wheel_drive? "Yes" : "No" %> </p>
-        <p><%= vehicle.description %></p>
+        <p>Description: <%= vehicle.description %></p>
       </section>
     </div>
   
   <a href="/vehicles">Back to all vehicles</a>
+  <script src="/js/carousel.js"></script>
 </main>
 
 <%- include('./partials/footer') %>

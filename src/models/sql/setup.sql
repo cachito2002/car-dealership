@@ -1,6 +1,16 @@
 DROP TABLE IF EXISTS car_images;
 DROP TABLE IF EXISTS cars;
 DROP TABLE IF EXISTS categories;
+DROP TABLE IF EXISTS users;
+
+CREATE TABLE users (
+	id SERIAL PRIMARY KEY,
+	name VARCHAR(50) NOT NULL,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password_hash VARCHAR(225) NOT NULL,
+  role VARCHAR(20) DEFAULT 'customer' NOT NULL CHECK (role IN ('customer','employee','owner')),
+  created_at TIMESTAMP DEFAULT NOW()
+);
 
 CREATE TABLE categories (
 	id SERIAL PRIMARY KEY,

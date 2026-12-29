@@ -15,29 +15,57 @@
     display: grid;
     grid-template-columns: 3fr 2fr;
     gap: var(--md-gap);
+    gap: var(--lg-gap);
+  }
+
+  .vehicle-carousel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--md-padding);
+
+    button {
+      width: var(--lg-padding);
+      height: var(--lg-padding);
+    }
+
+    .carousel-prev,
+    .carousel-next {
+      font-size: var(--lg-font);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
   }
 
   .vehicle-gallery {
-    display: grid;
-    grid-template-columns: 1fr;
-    background-color: var(--icon-color);
-    gap: var(--md-gap);
+    display: flex;
+    gap: var(--lg-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
 
     img {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
       width: 100%;
       aspect-ratio: var(--aspect1);
       object-fit: cover;
-      padding: var(--md-padding);
+    }
+
+    &::-webkit-scrollbar {
+      display: none;
     }
   }
 
   .vehicle-description {
     display: grid;
-    margin-top: var(--sm-padding);
     padding: var(--sm-padding);
     color: var(--text-black);
+    background-color: var(--bg-white);
     text-align: left;
-    margin-bottom: var(--sm-padding);
+    align-self: start;
+    box-shadow: 0 8px 20px lightgray;
 
     h2 {
       font-size: var(--xl-font);
