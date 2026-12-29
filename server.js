@@ -3,7 +3,7 @@ import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
 import router from "./src/controllers/routes.js";
-import "./src/models/db.js";
+import session from "express-session";
 
 // ================= CONFIGURATION (constants)
 const NODE_ENV = process.env.NODE_ENV?.toLowerCase() || "production";
@@ -21,21 +21,27 @@ app.set("views", path.join(__dirname, "src/views"));
 // ================= MIDDLEWARE
 app.use(express.static(path.join(__dirname, "public")));
 
+app.use(express.urlencoded({ extended: true }));
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      maxAge: 60 * 60 * 1000,
+    },
+  }),
+);
+
 app.use((req, res, next) => {
   res.locals.NODE_ENV = NODE_ENV;
+  res.locals.user = req.session.user;
   next();
 });
 
 // ================= ROUTES
 app.use("/", router);
-
-// ⚠️ DEAD CODE: these never run, because router already answers "/"
-app.get("/", (req, res) => {
-  res.send(`Hello, ${name}! Quibo, como estamos! How are you doing`);
-});
-app.get("/", (req, res) => {
-  res.send(`This is the new route that I have created`);
-});
 
 // ⚠️ DEV ONLY: remove before deploy
 app.get("/test-error", (req, res, next) => {

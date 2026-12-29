@@ -1,0 +1,25 @@
+<%- include('./partials/header') %>
+<main>
+    <h1>Create an Account</h1>
+    <p>Input all the information below and create your account!</p>
+    <% if (error) { %>
+        <p class="form-error"><%= error %></p>
+    <% }%>
+    <form action="/register" method="POST">
+        <label for="account-name" >Name:</label>
+        <input type="text" id="account-name" name="name" placeholder="John Doe" required>
+
+        <label for="account-email">Email:</label>
+        <input type="email" id="account-email" name="email" placeholder="joey@gmail.com" required>
+
+        <label for="account-password">Password:</label>
+        <input type="password" id="account-password" name="password"  minlength="8" required>
+        <p class="password-hint">At least 8 characters</p>
+        <button type="submit">Register Account</button>
+    </form>
+    <a href="/login">Already have an account, Login!</a>
+    
+</main>
+
+
+<%- include('./partials/footer') %>
