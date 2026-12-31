@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { requireLogin } from "../middleware/auth.js";
 import { homePage, vehiclesPage, vehiclesDetailPage } from "./index.js";
 import {
   registerPage,
@@ -25,6 +26,10 @@ router.post("/logout", logoutUser);
 router.get("/contact-us", (req, res) => {
   const title = "Contact Form";
   res.render("contact", { title });
+});
+
+router.get("/dashboard", requireLogin, (req, res) => {
+  res.send("Dashboard");
 });
 
 export default router;
