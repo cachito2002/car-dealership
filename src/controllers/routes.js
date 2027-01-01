@@ -8,6 +8,7 @@ import {
   loginUser,
   loginPage,
 } from "./auth.js";
+import { contactPage, submitContact } from "./contact.js";
 
 const router = Router();
 
@@ -26,14 +27,11 @@ router.get(
     res.send("Welcome to your account");
   },
 );
+router.get("/contact-us", contactPage);
+router.post("/contact-us", submitContact);
 router.post("/register", registerUser);
 router.get("/login", loginPage);
 router.post("/login", loginUser);
 router.post("/logout", logoutUser);
-
-router.get("/contact-us", (req, res) => {
-  const title = "Contact Form";
-  res.render("contact", { title });
-});
 
 export default router;

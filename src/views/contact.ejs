@@ -1,19 +1,19 @@
 <%- include('./partials/header') %>
 <main>
     <h1>Contact Form</h1>
-    <form class="dealer-form">
+    <form class="dealer-form" action="/contact-us" method="POST">
 
         <label for="first-name">First Name</label>
-        <input id="first-name" type="text" name="f-name" placeholder="Doe" required>
+        <input id="first-name" type="text" name="f_name" placeholder="Doe" required>
 
         <label for="last-name">Last Name</label>
-        <input id="last-name" type="text" name="l-name" placeholder="Doe" required>
+        <input id="last-name" type="text" name="l_name" placeholder="Doe" required>
 
         <label for="Email">Email</label>
         <input id="Email" type="email" name="email" placeholder="johndoe@gmail.com" required>
 
         <label for="phone-num">Phone Number</label>
-        <input id="phone-num" type="tel" name="number" placeholder="123-456-7890" required>
+        <input id="phone-num" type="tel" name="phone" placeholder="123-456-7890" required>
 
         <label for="contact-reason">Reason</label>
         <textarea name="reason" id="contact-reason" placeholder="I am contacting you because..." required></textarea>
