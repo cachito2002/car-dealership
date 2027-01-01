@@ -1,10 +1,17 @@
 <%- include('./partials/header') %>
 <main>
     <h1>Contact Form</h1>
+    <% if (error) { %>
+        <p class="form-error"><%= error %></p>
+    <% } %>
+     <% if (sent) { %>
+        <p class="form-success">Thank You! We will be in contact with you very soon!</p>
+    <% } %>
+
     <form class="dealer-form" action="/contact-us" method="POST">
 
         <label for="first-name">First Name</label>
-        <input id="first-name" type="text" name="f_name" placeholder="Doe" required>
+        <input id="first-name" type="text" name="f_name" placeholder="John" required>
 
         <label for="last-name">Last Name</label>
         <input id="last-name" type="text" name="l_name" placeholder="Doe" required>
