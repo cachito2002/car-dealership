@@ -5,4 +5,15 @@ function requireLogin(req, res, next) {
   next();
 }
 
-export { requireLogin };
+function requireRole(...roles) {
+  return function (req, res, next) {
+    if (!roles.includes(req.session.user.role)) {
+      const err = new Error("You are not authorised");
+      err.status = 403;
+      return next(err);
+    }
+    next();
+  };
+}
+
+export { requireLogin, requireRole };
