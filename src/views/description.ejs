@@ -31,17 +31,23 @@
         <p>No reviews yet. Be the first!</p>
         <% } else { %>
         <% reviews.forEach(review => { %>
-          <article>
+          <article class="review-article">
             <p>Name: <%= review.user_name %></p>
             <p>Rating: <%= review.rating %>/5</p>
             <p>Comment: <%= review.comment  %> </p>
+            <% if (user && user.id == review.user_id) { %>
+              <a href="/reviews/<%= review.id %>/edit">Edit</a>
+              <form action="/reviews/<%= review.id %>/delete" method="POST">
+                <button type="submit">Delete</button>
+              </form>
+            <% } %>
           </article>
         <% }) %>
         <% } %>
     </section>
     <% if(user) { %>
       <h2>Leave a Review</h2>
-      <p>You review counts and makes a difference</p>
+      <p>Your review counts and makes a difference</p>
       <form action="/vehicle/<%= vehicle.id %>/reviews" method="POST">
         <label for="car-rating">Rating</label>
         <select name="rating" id="car-rating" required>
