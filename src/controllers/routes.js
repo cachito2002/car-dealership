@@ -9,6 +9,7 @@ import {
   loginPage,
 } from "./auth.js";
 import { contactPage, submitContact } from "./contact.js";
+import { submitReview } from "./reviews.js";
 
 const router = Router();
 
@@ -33,5 +34,6 @@ router.post("/register", registerUser);
 router.get("/login", loginPage);
 router.post("/login", loginUser);
 router.post("/logout", logoutUser);
+router.post("/vehicle/:id/reviews", requireLogin, submitReview);
 
 export default router;

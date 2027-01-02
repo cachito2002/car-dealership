@@ -3,6 +3,8 @@ import {
   getVehicleById,
   getVehicleImages,
 } from "../models/vehicles.js";
+
+import { getReviewsByCar } from "../models/reviews.js";
 // Route Handlers
 
 const homePage = (req, res) => {
@@ -24,11 +26,15 @@ async function vehiclesDetailPage(req, res, next) {
   }
 
   const images = await getVehicleImages(id);
+  const reviews = await getReviewsByCar(id);
+  const reviewError = req.query.error === "true";
 
   res.render("description", {
     title: `${vehicle.year} ${vehicle.make} ${vehicle.model}`,
     vehicle,
     images,
+    reviews,
+    reviewError,
   });
 }
 
